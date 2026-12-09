@@ -5,11 +5,8 @@
  */
 require_once 'classes/Database.php';
 
-//Σφάλματα που θα εμφανιστούν στον χρήστη(κενο = κανένα σφάλμα).
+//Σφάλματα που θα εμφανιστούν στον χρήστη(κενό = κανένα σφάλμα).
 $error = "";
-
-//Μήνυμα επιτυχίας για την επιτυχή εγγραφή.
-$success = "";
 
 //Πίνακας ρόλων και αντίστοιχων ειδικών κωδικών.
 $valid_codes = [
@@ -21,7 +18,7 @@ $valid_codes = [
 if($_SERVER['REQUEST_METHOD'] === 'POST'){
     //Παίρνουμε τις τιμές των πεδίων τις φόρμας
     // (αφαιρώντας κενά στην αρχή ή στο τέλος, 
-    // με εξαίρεση το password -όπου μπορεί να είναι μέρος του- 
+    // με εξαίρεση το password - όπου μπορεί να είναι μέρος του- 
     // και το role_id που υλοποιείται με select).
     $username = trim($_POST['username']);
     $email = trim($_POST['email']);
@@ -53,7 +50,7 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
         $result = $stmt -> get_result();
 
         //Εμφανίζει σφάλμα αν βρέθηκε χρήστης. Διαφορετικά αποθηκεύει τον νέο χρήστη. 
-        if($result ->num_rows > 0){
+        if($result -> num_rows > 0){
            $error =  "Το όνομα χρήστη ή το email χρησιμοποιούνται ήδη.";
         }else{
             //Κρυπτογράφηση (hash) του κωδικού, δεν αποθηκεύεται ποτέ αυτούσιος. 
@@ -62,9 +59,8 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
             $stmt = $conn ->prepare("INSERT INTO users (username, email, password_hash, role_id) VALUES (?, ?, ?, ?)");
             $stmt -> bind_param("sssi", $username, $email, $hash, $role_id);
             $stmt -> execute();
-            header ("Location: register.php");
+            header ("Location: login.php?registered=1");
             exit;
-            $success = "Η εγγραφή ολοκληρώθηκε.";
         }
     }
 }
@@ -77,7 +73,6 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Εγγραφή</title>
         <link rel="stylesheet" href="css/">
-        <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
     </head>
 
     <body>
@@ -86,11 +81,6 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
              που πιθανόν προκύπτουν από την συμπλήρωση της φόρμας εγγραφής. -->
             <?php if($error !== ""):?>  
                     <p class="error"><?php echo $error; ?></p>
-            <?php endif; ?>
-
-            <!-- Εμφανίζει στον χρήστη μήνυμα επιτυχούς εγγραφής. -->
-            <?php if($success !== ""):?>  
-                    <p class="success"><?php echo $success; ?></p>
             <?php endif; ?>
 
             <!-- Η φόρμα της εγγραφής. -->
