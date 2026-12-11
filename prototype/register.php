@@ -3,6 +3,8 @@
  * register.php
  * Εμφανίζει και ελέγχει την εγγραφή ενός χρήστη.
  */
+
+
 require_once 'classes/Database.php';
 
 //Σφάλματα που θα εμφανιστούν στον χρήστη(κενό = κανένα σφάλμα).
@@ -108,4 +110,6 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
         </main>
     </body>
 </html>
+
+
 

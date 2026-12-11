@@ -3,6 +3,9 @@
  * login.php
  * Εμφανίζει και ελέγχει την σύνδεση ενός χρήστη.
  */
+
+
+//Ενεργοποιεί τα sessions. Πρέπει να καλείται πριν από οποιοδήποτε HTML. 
 session_start();
 
 require_once 'classes/Database.php';
@@ -36,17 +39,19 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
     //Αναζητά τον χρήστη με αυτό το email και ελέγχει το password.
     if($error === ""){
         $conn = (new Database()) -> connect();
-        $stmt = $conn -> prepare ('SELECT id, role_id, password_hash FROM users WHERE email = ?' );
+        $stmt = $conn -> prepare ('SELECT id, username,  role_id, password_hash FROM users WHERE email = ?' );
         $stmt -> bind_param('s', $email);
         $stmt -> execute();
         $result = $stmt ->get_result();
         $user = $result -> fetch_assoc();
 
+        //Έλεγχος ότι ο χρήστης υπάρχει και ο κωδικός ταιριάζει. Δημιουργία session. 
         if($user && password_verify($password, $user['password_hash'])){
-            session_regenerate_id(true);
-            $_SESSION['user_id'] = $user['id'];
+            session_regenerate_id(true);  //
+            $_SESSION['user_id'] = $user['id'];  
             $_SESSION['role_id'] = $user['role_id'];
-            header("Location: test.php");
+            $_SESSION['username'] = $user['username'];
+            header("Location: dashboard.php");
             exit;
         }else{
             $error = "Μη έγκυρο email ή κωδικός.";
@@ -91,3 +96,4 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
         </main>
     </body>
 </html>
+
