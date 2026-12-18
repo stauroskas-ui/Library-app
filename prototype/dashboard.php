@@ -13,17 +13,10 @@ require_once 'includes/auth.php';
 //Αν ο χρήστης δεν είναι συνδεδεμένος, ανακατευθύνεται στο login. 
 require_login();
 
+$page_title = "Dashboard";
+require_once 'includes/head.php';
+
 ?>
-
-<!DOCTYPE html> 
-<html lang="el">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Dashboard | Library</title>
-        <link rel="stylesheet" href="css/">
-    </head>
-
     <body>
         <header>
             <p>Καλώς ήρθες, <?php echo htmlspecialchars($_SESSION['username']); ?></p>

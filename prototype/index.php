@@ -1,13 +1,10 @@
-<!DOCTYPE html> 
-<html lang="el">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Αρχική</title>
-        <link rel="stylesheet" href="css/style.css">
-        <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-    </head>
+<?php
 
+$page_title = "Αρχική";
+$use_leaflet = true;
+require_once 'includes/head.php';
+
+?>
     <body>
         <header>
             <a href="register.php">Εγγραφή</a>
@@ -28,3 +25,4 @@
     </body>
 
 </html>
+

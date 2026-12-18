@@ -57,18 +57,12 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
             $error = "Μη έγκυρο email ή κωδικός.";
         }
     }
-}    
+}
+
+$page_title = "Σύνδεση";
+require_once 'includes/head.php';
+
 ?>
-
-<!DOCTYPE html> 
-<html lang="el">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Σύνδεση</title>
-        <link rel="stylesheet" href="css/">
-    </head>
-
     <body>
         <main>
             <!-- Εμφανίζει στον χρήστη τα σφάλματα,
