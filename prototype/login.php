@@ -64,6 +64,10 @@ require_once 'includes/head.php';
 
 ?>
     <body>
+        <header>
+            <?php require_once 'includes/nav.php'; ?>
+        </header>  
+          
         <main>
             <!-- Εμφανίζει στον χρήστη τα σφάλματα,
              που πιθανόν προκύπτουν από την συμπλήρωση της φόρμας σύνδεσης. -->

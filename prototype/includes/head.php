@@ -1,3 +1,10 @@
+<?php
+/**
+ * head.php
+ * Κοινό head για όλες τις σελίδες. 
+ * Περιμένει $page_title και προαιρετικά $use_leaflet
+ */
+?>
 <!DOCTYPE html> 
 <html lang="el">
     <head>

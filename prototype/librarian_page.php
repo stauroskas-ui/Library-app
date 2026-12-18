@@ -17,5 +17,12 @@ $page_title = "Βιβλιοθηκονόμος - σελίδα υπό κατασκ
 require_once 'includes/head.php';
 
 ?>
+    <header>
+        <?php require_once 'includes/nav.php'; ?>
+    </header>
+
+    <main>
+        <p>Επιλέξτε μια ενέργεια από το μενού.</p>
+    </main>
 </html>
 

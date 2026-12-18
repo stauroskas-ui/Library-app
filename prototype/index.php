@@ -7,8 +7,7 @@ require_once 'includes/head.php';
 ?>
     <body>
         <header>
-            <a href="register.php">Εγγραφή</a>
-            <a href="login.php">Σύνδεση</a>
+            <?php require_once 'includes/nav.php'; ?>
         </header>
         
         <main>
