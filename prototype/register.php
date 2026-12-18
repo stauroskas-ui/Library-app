@@ -22,17 +22,17 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
     // (αφαιρώντας κενά στην αρχή ή στο τέλος, 
     // με εξαίρεση το password - όπου μπορεί να είναι μέρος του- 
     // και το role_id που υλοποιείται με select).
-    $username = trim($_POST['username']);
-    $email = trim($_POST['email']);
-    $password = $_POST['password'];
-    $role_id = $_POST['role_id'];
-    $code = trim($_POST['code']);
+    $username = trim($_POST['username'] ?? '');
+    $email = trim($_POST['email'] ?? '');
+    $password = $_POST['password'] ?? '';
+    $role_id = $_POST['role_id'] ?? '';
+    $code = trim($_POST['code']?? '');
 
     //Έλεγχος εγκυρότητας των στοιχείων στον server.
     if($username === "" || $email === "" || $password === "" || $code ===""){
         $error = "Συμπληρώστε όλα τα πεδία.";
     }elseif(strlen($username)<5){
-        $error = "Το όνομα χρήστη πρέπει να έχει τουλάχιστον 5 χαρακτήρες";
+        $error = "Το όνομα χρήστη πρέπει να έχει τουλάχιστον 5 χαρακτήρες.";
     }elseif(!filter_var($email, FILTER_VALIDATE_EMAIL)){
         $error = "Μη έγκυρο email.";
     }elseif(strlen($password)<8){
@@ -75,7 +75,7 @@ require_once 'includes/head.php';
         <header>
             <?php require_once 'includes/nav.php'; ?>
         </header>
-        
+
         <main>
             <!-- Εμφανίζει στον χρήστη τα σφάλματα,
              που πιθανόν προκύπτουν από την συμπλήρωση της φόρμας εγγραφής. -->
@@ -84,18 +84,19 @@ require_once 'includes/head.php';
             <?php endif; ?>
 
             <!-- Η φόρμα της εγγραφής. -->
-            <form action="register.php" method="post">
+            <form id="register-form" action="register.php" method="post" novalidate>
                 <label for="username">Όνομα χρήστη</label>
                 <input type="text" id="username" name="username" required>
 
                 <label for="email">Email</label>
-                <input type="email" id="email" name="email" required>
+                <input type="email" id="email" name="email" placeholder="πχ.email@example.com" required>
 
                 <label for="password">Κωδικός</label>
                 <input type="password" id="password" name="password" required>
 
                 <label for="role_id">Ρόλος χρήστη</label>
                 <select id="role_id" name="role_id">
+                    <option value="">-- Επιλέξτε --</option>
                     <option value="1">Μέλος</option>
                     <option value="2">Βιβλιοθηκονόμος</option>
                 </select>
@@ -103,9 +104,11 @@ require_once 'includes/head.php';
                 <label for="code">Ειδικός κωδικός εγγραφής</label>
                 <input type="text" id="code" name="code" required>
 
+                <div id="js-errors"></div>
                 <button type="submit">Εγγραφή</button>
             </form>
         </main>
+        <script src="javascript/register.js"></script>
     </body>
 </html>
 

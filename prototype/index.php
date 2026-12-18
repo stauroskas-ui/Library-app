@@ -15,6 +15,19 @@ require_once 'includes/head.php';
             <p>Τα μέλη μπορούν να πραγματοποιούν κρατήσεις και δανεισμούς των βιβλίων που επιθυμούν μέσω της πλατφόρμας.</p>
             <p>Η βιβλιοθήκη βρίσκεται στην οδό Ελευθερίου Βενιζέλου 14.</p>
             <p>Ώρες λειτουργίας: Δευτέρα - Παρασκευή 09:00 - 21:00</p>
+
+            <div class="gallery">
+                <figure>
+                    <img src="pictures/library-1.jpg" alt="Άνθρωποι διαβάζουν στο αναγνωστήριο της βιβλιοθήκης." style="max-width:100%; height:auto;">
+                    <figcaption>Φωτογραφία από <a href="https://www.pexels.com/el-gr/photo/9572539/" target="_blank" rel="noopener noreferrer">Tima Miroshnichenko</a> στο <a href="https://www.pexels.com" target="_blank" rel="noopener noreferrer">Pexels</a></figcaption>
+                </figure>
+
+                <figure>
+                    <img src="pictures/library-2.jpg" alt="" style="max-width:100%; height:auto;">
+                    <figcaption>Φωτογραφία από <a href="https://www.pexels.com/el-gr/photo/38323151/" target="_blank" rel="noopener noreferrer">Ssümçiğ</a> στο <a href="https://www.pexels.com" target="_blank" rel="noopener noreferrer">Pexels</a></figcaption>
+                </figure>
+            </div>
+
             <div id="map" style="height:400px;"></div>
         </main>
 
