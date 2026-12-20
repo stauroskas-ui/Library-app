@@ -2,11 +2,16 @@
 /**
  * login.php
  * Εμφανίζει και ελέγχει την σύνδεση ενός χρήστη.
- */
-
+*/
 
 //Ενεργοποιεί τα sessions. Πρέπει να καλείται πριν από οποιοδήποτε HTML. 
 session_start();
+
+//Αν ο χρήστης είναι ήδη συνδεδεμένος, δεν χρειάζεται η φόρμα.
+if(isset($_SESSION['user_id'])){
+    header("Location: dashboard.php");
+    exit;
+} 
 
 require_once 'classes/Database.php';
 
@@ -69,6 +74,8 @@ require_once 'includes/head.php';
         </header>  
           
         <main>
+            <h1>Σύνδεση</h1>
+
             <!-- Εμφανίζει στον χρήστη τα σφάλματα,
              που πιθανόν προκύπτουν από την συμπλήρωση της φόρμας σύνδεσης. -->
             <?php if($error !== ""):?>  

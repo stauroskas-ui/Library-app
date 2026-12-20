@@ -2,8 +2,16 @@
 /**
  * register.php
  * Εμφανίζει και ελέγχει την εγγραφή ενός χρήστη.
- */
+*/
 
+//Ενεργοποιεί τα sessions. Πρέπει να καλείται πριν από οποιοδήποτε HTML. 
+session_start();
+
+//Αν ο χρήστης είναι ήδη συνδεδεμένος, δεν χρειάζεται η φόρμα.
+if(isset($_SESSION['user_id'])){
+    header("Location: dashboard.php");
+    exit;
+} 
 
 require_once 'classes/Database.php';
 
@@ -77,6 +85,8 @@ require_once 'includes/head.php';
         </header>
 
         <main>
+            <h1>Εγγραφή</h1>
+
             <!-- Εμφανίζει στον χρήστη τα σφάλματα,
              που πιθανόν προκύπτουν από την συμπλήρωση της φόρμας εγγραφής. -->
             <?php if($error !== ""):?>  
@@ -89,7 +99,7 @@ require_once 'includes/head.php';
                 <input type="text" id="username" name="username" required>
 
                 <label for="email">Email</label>
-                <input type="email" id="email" name="email" placeholder="πχ.email@example.com" required>
+                <input type="email" id="email" name="email" placeholder="π.χ. email@example.com" required>
 
                 <label for="password">Κωδικός</label>
                 <input type="password" id="password" name="password" required>

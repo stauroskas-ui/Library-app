@@ -20,11 +20,11 @@ require_once 'includes/head.php';
 ?>
     <body>
         <header>
-            <p>Καλώς ήρθες, <?php echo htmlspecialchars($_SESSION['username']); ?></p>
             <?php require_once 'includes/nav.php'; ?>
         </header>
 
         <main>
+            <p>Καλώς ήρθες, <?php echo htmlspecialchars($_SESSION['username']); ?></p>
             <p>Επιλέξτε μια ενέργεια από το μενού.</p>
         </main>
 
