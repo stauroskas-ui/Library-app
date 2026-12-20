@@ -2,14 +2,14 @@
 /**
  * auth.php
  * Κοινές functions ελέγχου πρόσβασης (login και ρόλων). 
- */
+*/
 
 /**
  * Ελέγχει αν ο χρήστης είναι συνδεδεμένος.
  * Αν όχι, τον ανακατευθύνει στην σελίδα σύνδεσης. 
  * 
  * @return void
- */
+*/
 function require_login(){
     if(!isset($_SESSION['user_id'])){
         header("Location: login.php");
@@ -20,9 +20,9 @@ function require_login(){
 /**
  * Επιτρέπει την πρόσβαση μόνο στον ρόλο που ορίζεται. 
  * Διαφορετικά εμφανίζει μήνυμα: Forbidden Action. 
- * @param int $role_id Ο ρόλος που επιτρέπεται στην σελίδα. 
+ * @param int $role_id Ο ρόλος που απαιτείτε για την σελίδα. 
  * @return void
- */
+*/
 function require_role($role_id){
     require_login();
     if($_SESSION['role_id'] !== $role_id){
@@ -31,6 +31,3 @@ function require_role($role_id){
         exit;
     }
 }
-
-
-

@@ -9,4 +9,3 @@ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {attribution: '&co
 
 //Marker στη θεση της βιβλιοθήκης
 L.marker(libraryPosition).addTo(map).bindPopup('Δημοτική Βιβλιοθήκη');
-

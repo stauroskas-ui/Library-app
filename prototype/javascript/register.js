@@ -63,4 +63,3 @@ form.addEventListener('submit', function(event){
         errorBox.appendChild(list); //βάζει τη λίστα στη σελίδα
     }
 });
-

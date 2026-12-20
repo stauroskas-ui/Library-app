@@ -3,7 +3,7 @@
  * head.php
  * Κοινό head για όλες τις σελίδες. 
  * Περιμένει $page_title και προαιρετικά $use_leaflet
- */
+*/
 ?>
 <!DOCTYPE html> 
 <html lang="el">
@@ -16,4 +16,3 @@
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <?php endif; ?>
     </head>
-

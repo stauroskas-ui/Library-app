@@ -26,13 +26,16 @@ if(isset($_GET['registered']) && $_GET['registered'] === '1'){
     $success = "Η εγγραφή ολοκληρώθηκε. Συνδεθείτε.";
 }
 
+//Αρχική τιμή πεδίου email, ώστε να μένει στην φόρμα μετά από λανθασμένη σύνδεση. 
+$email = "";
+
 //Ο κώδικας τρέχει μόνο όταν έχει σταλεί η φόρμα (δηλαδή πατηθεί το κουμπί "Σύνδεση" της φόρμας).
 if($_SERVER['REQUEST_METHOD'] === 'POST'){
     //Παίρνουμε τις τιμές των πεδίων τις φόρμας
     // (αφαιρώντας κενά στην αρχή ή στο τέλος, 
     // με εξαίρεση το password - όπου μπορεί να είναι μέρος του.
-    $email = trim($_POST['email']);
-    $password = $_POST['password'];
+    $email = trim($_POST['email'] ?? '');
+    $password = $_POST['password'] ?? '';
     
     //Έλεγχος εγκυρότητας των στοιχείων στον server.
     if($email === "" || $password === ""){
@@ -91,7 +94,8 @@ require_once 'includes/head.php';
             <form action="login.php" method="post">
 
                 <label for="email">Email</label>
-                <input type="email" id="email" name="email" required>
+                <input type="email" id="email" name="email" required 
+                value="<?php echo htmlspecialchars($email); ?>">
 
                 <label for="password">Κωδικός</label>
                 <input type="password" id="password" name="password" required>
@@ -101,4 +105,3 @@ require_once 'includes/head.php';
         </main>
     </body>
 </html>
-

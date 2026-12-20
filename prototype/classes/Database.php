@@ -1,12 +1,20 @@
 <?php
-
 /**
- * Δημιουργία κλάσης Database.
- */
+ * Database.php
+ * Κλάση σύνδεσης με τη βάση δεδομένων MySQL.
+ * Κρατά τα στοιχεία σύνδεσης και 
+ * επιστρέφει αντικείμενο mysqli
+ * μέσω της connect().
+*/
+
 class Database{
+    /** @var string ο διακομιστής της βάσης δεδομένων. */
     private $host = 'localhost';
+    /** @var string το όνομα χρήστη της βάσης. */
     private $db_user = 'root';
+    /** @var string ο κωδικός πρόσβασης της βάσης. */
     private $db_pass = '';
+    /** @var string το όνομα της βάσης δεδομένων. */
     private $db_name = 'library_db';
 
     /**
