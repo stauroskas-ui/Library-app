@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Εξυπηρετητής: 127.0.0.1
--- Χρόνος δημιουργίας: 02 Δεκ 2026 στις 23:25:24
+-- Χρόνος δημιουργίας: 22 Δεκ 2026 στις 00:18:03
 -- Έκδοση διακομιστή: 10.11.16-MariaDB
 -- Έκδοση PHP: 8.5.12
 
@@ -11,6 +11,8 @@ SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
 SET time_zone = "+00:00";
 
+
+SET FOREIGN_KEY_CHECKS=0;
 
 /*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
 /*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
@@ -20,6 +22,14 @@ SET time_zone = "+00:00";
 --
 -- Βάση δεδομένων: `library_db`
 --
+CREATE DATABASE IF NOT EXISTS `library_db` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE `library_db`;
+
+DROP TABLE IF EXISTS `loans`; 
+DROP TABLE IF EXISTS `reservations`;
+DROP TABLE IF EXISTS `users`;
+DROP TABLE IF EXISTS `roles`;
+DROP TABLE IF EXISTS `books`;
 
 -- --------------------------------------------------------
 
@@ -27,6 +37,7 @@ SET time_zone = "+00:00";
 -- Δομή πίνακα για τον πίνακα `books`
 --
 
+DROP TABLE IF EXISTS `books`;
 CREATE TABLE `books` (
   `id` int(11) NOT NULL,
   `book_name` varchar(100) NOT NULL,
@@ -40,6 +51,7 @@ CREATE TABLE `books` (
 -- Δομή πίνακα για τον πίνακα `loans`
 --
 
+DROP TABLE IF EXISTS `loans`;
 CREATE TABLE `loans` (
   `id` int(11) NOT NULL,
   `user_id` int(11) NOT NULL,
@@ -55,6 +67,7 @@ CREATE TABLE `loans` (
 -- Δομή πίνακα για τον πίνακα `reservations`
 --
 
+DROP TABLE IF EXISTS `reservations`;
 CREATE TABLE `reservations` (
   `id` int(11) NOT NULL,
   `user_id` int(11) NOT NULL,
@@ -69,6 +82,7 @@ CREATE TABLE `reservations` (
 -- Δομή πίνακα για τον πίνακα `roles`
 --
 
+DROP TABLE IF EXISTS `roles`;
 CREATE TABLE `roles` (
   `id` int(11) NOT NULL,
   `rname` varchar(50) NOT NULL
@@ -88,6 +102,7 @@ INSERT INTO `roles` (`id`, `rname`) VALUES
 -- Δομή πίνακα για τον πίνακα `users`
 --
 
+DROP TABLE IF EXISTS `users`;
 CREATE TABLE `users` (
   `id` int(11) NOT NULL,
   `username` varchar(50) NOT NULL,
@@ -195,6 +210,7 @@ ALTER TABLE `reservations`
 --
 ALTER TABLE `users`
   ADD CONSTRAINT `users_ibfk_1` FOREIGN KEY (`role_id`) REFERENCES `roles` (`id`);
+  SET FOREIGN_KEY_CHECKS=1;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
